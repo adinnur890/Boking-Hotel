@@ -1,0 +1,58 @@
+%PDF-1.4
+% Brochure PDF with simple layout
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << >> >>
+endobj
+4 0 obj
+<< /Length 540 >>
+stream
+BT
+/F1 28 Tf
+100 780 Td
+(Hotel Grand Plaza) Tj
+/F1 16 Tf
+100 750 Td
+(Jl. Sudirman No. 123, Jakarta) Tj
+/F1 14 Tf
+100 720 Td
+(Fasilitas:) Tj
+/F1 12 Tf
+110 700 Td
+(- Kamar Mewah & AC) Tj
+110 685 Td
+(- Kolam Renang & Gym) Tj
+110 670 Td
+(- Free WiFi & Breakfast) Tj
+110 655 Td
+(- 24/7 Customer Service) Tj
+/F1 14 Tf
+100 630 Td
+(Hubungi Kami:) Tj
+/F1 12 Tf
+110 610 Td
+(Telp: (021) 1234-5678) Tj
+110 595 Td
+(WhatsApp: +62 811-1234-567) Tj
+110 580 Td
+(Email: info@augustahotels.com) Tj
+ET
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f
+0000000010 00000 n
+0000000060 00000 n
+0000000111 00000 n
+0000000222 00000 n
+trailer
+<< /Size 5 /Root 1 0 R >>
+startxref
+780
+%%EOF

@@ -1,0 +1,77 @@
+@startuml Activity Diagram Admin
+
+title Activity Diagram Admin - Augusta Hotels
+
+|Admin|
+start
+:Login ke Sistem;
+
+|Sistem|
+if (Login Valid?) then (Ya)
+  :Tampilkan Dashboard;
+  :Hitung Statistik:
+  - Kedatangan Hari Ini
+  - Okupansi Kamar
+  - Pendapatan Harian;
+
+  |Admin|
+  if (Pilih Menu?) then (Kelola Kamar)
+    |Sistem|
+    :Tampilkan List Kamar;
+
+    |Admin|
+    if (Aksi?) then (Tambah/Edit)
+      :Input Data Kamar;
+      |Sistem|
+      :Validasi & Simpan;
+
+    elseif (Hapus)
+      :Konfirmasi Hapus;
+      |Sistem|
+      :Hapus Data;
+
+    else (Update Status)
+      :Ubah Status;
+      |Sistem|
+      :Update Status;
+    endif
+
+  elseif (Kelola Permintaan Khusus)
+    |Sistem|
+    :Tampilkan List Permintaan;
+
+    |Admin|
+    if (Aksi?) then (Tambah/Edit)
+      :Input Data Permintaan;
+      |Sistem|
+      :Validasi & Simpan;
+
+    elseif (Hapus)
+      :Konfirmasi Hapus;
+      |Sistem|
+      :Hapus Data;
+
+    else (Update Status)
+      :Ubah Status;
+      |Sistem|
+      :Update Status;
+    endif
+
+  else (Logout)
+    |Sistem|
+    :Hapus Session;
+    stop
+  endif
+
+  |Admin|
+  :Kembali ke Dashboard;
+  stop
+
+else (Tidak)
+  :Tampilkan Error;
+  |Admin|
+  -[#red]-> Login Ulang;
+endif
+
+@enduml
+    

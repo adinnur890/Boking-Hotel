@@ -1,0 +1,45 @@
+@startuml Activity Diagram Resepsionis
+
+title Activity Diagram Resepsionis - Augusta Hotels
+
+|Resepsionis|
+start
+:Login;
+
+|Sistem|
+if (Valid?) then (Ya)
+  :Tampilkan Dashboard;
+  
+  |Resepsionis|
+  if (Menu?) then (Check-in)
+    :Pilih Reservasi;
+    :Konfirmasi Check-in;
+    |Sistem|
+    :Update Status;
+    
+  elseif (Walk-in)
+    :Input Data Tamu;
+    :Pilih Kamar;
+    |Sistem|
+    :Buat Reservasi;
+    :Proses Pembayaran;
+    
+  elseif (Check-out)
+    :Pilih Tamu;
+    :Hitung Tagihan;
+    |Sistem|
+    :Proses Pembayaran;
+    :Update Status;
+    
+  else (Logout)
+    stop
+  endif
+  
+  |Resepsionis|
+  stop
+  
+else (Tidak)
+  -[#red]-> Login Ulang;
+endif
+
+@enduml

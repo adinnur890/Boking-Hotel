@@ -1,0 +1,167 @@
+@startuml Class Diagram - Augusta Hotels
+
+title Class Diagram\nSistem Booking Hotel Augusta
+
+' ==================== CLASSES ====================
+
+class User {
+  + id: int
+  + name: string
+  + email: string
+  + password: string
+  + role: enum
+  + no_telepon: string
+  + foto: string
+  --
+  + getNoTeleponFormattedAttribute()
+}
+
+class Pelanggan {
+  + id: int
+  + nama: string
+  + email: string
+  + password: string
+  + no_telp: string
+  + alamat: string
+  + user_id: int
+  + foto_profil: string
+  + tanggal_lahir: date
+  + jenis_kelamin: enum
+  --
+  + hasActiveReservation()
+  + getTotalSpent()
+  + updateProfile()
+}
+
+class Hotel {
+  + id: int
+  + nama_hotel: string
+  + alamat: string
+  + deskripsi: text
+  + foto: string
+}
+
+class TipeKamar {
+  + id: int
+  + nama_tipe: string
+  + deskripsi: text
+  --
+  + getNamaTipeFormattedAttribute()
+}
+
+class Fasilitas {
+  + id: int
+  + nama_fasilitas: string
+  + icon: string
+}
+
+class Kamar {
+  + id: int
+  + id_hotel: int
+  + tipe_kamar_id: int
+  + no_kamar: string
+  + nama_kamar: string
+  + harga: decimal
+  + status: enum
+  + deskripsi: text
+  + kapasitas: int
+  + ukuran: int
+  + gambar: string
+  + lantai: int
+  + view: string
+  + smoking: boolean
+  --
+  + isAvailableForDates()
+  + updateStatus()
+  + calculateHargaUntukPeriode()
+}
+
+class Reservasi {
+  + id: int
+  + kode_booking: string
+  + id_pelanggan: int
+  + id_kamar: int
+  + tgl_checkin: date
+  + tgl_checkout: date
+  + jumlah_tamu: int
+  + jumlah_dewasa: int
+  + jumlah_anak: int
+  + total_harga: decimal
+  + subtotal: decimal
+  + pajak: decimal
+  + biaya_admin: decimal
+  + dp_dibayar: decimal
+  + status: enum
+  + metode_pembayaran: string
+  + nama_pemesan: string
+  + email_pemesan: string
+  + no_telepon_pemesan: string
+  + no_ktp: string
+  + permintaan_khusus: text
+  + catatan_tambahan: text
+  + bukti_pembayaran: string
+  --
+  + generateKodeBooking()
+  + updateStatus()
+  + calculateTotalHarga()
+  + isKamarTersedia()
+}
+
+class Pembayaran {
+  + id: int
+  + id_reservasi: int
+  + metode_pembayaran: string
+  + jumlah: decimal
+  + jumlah_bayar: decimal
+  + status: enum
+  + tgl_pembayaran: datetime
+  + bukti_pembayaran: string
+  + nama_pengirim: string
+  + bank_pengirim: string
+  + nomor_rekening: string
+}
+
+class Checkin {
+  + id: int
+  + id_reservasi: int
+  + tgl_checkin: datetime
+  + catatan: text
+  + status: enum
+}
+
+class Checkout {
+  + id: int
+  + id_reservasi: int
+  + tgl_checkout: datetime
+  + biaya_tambahan: decimal
+  + catatan: text
+}
+
+class PermintaanKhusus {
+  + id: int
+  + id_pelanggan: int
+  + id_resepsionis: int
+  + deskripsi: text
+  + status: enum
+  --
+  + getJenisPermintaanAttribute()
+}
+
+' ==================== RELATIONSHIPS ====================
+
+User "1" -- "0..*" Pelanggan : has >
+Hotel "1" -- "0..*" Kamar : contains >
+TipeKamar "1" -- "0..*" Kamar : categorizes >
+TipeKamar "0..*" -- "0..*" Fasilitas : has >
+
+Pelanggan "1" -- "0..*" Reservasi : makes >
+Kamar "1" -- "0..*" Reservasi : booked in >
+
+Reservasi "1" -- "0..1" Pembayaran : has >
+Reservasi "1" -- "0..*" Checkin : has >
+Reservasi "1" -- "0..1" Checkout : has >
+
+Pelanggan "1" -- "0..*" PermintaanKhusus : requests >
+User "1" -- "0..*" PermintaanKhusus : handles >
+
+@enduml

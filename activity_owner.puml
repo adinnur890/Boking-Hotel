@@ -1,0 +1,42 @@
+@startuml Activity Diagram Owner
+
+title Activity Diagram Owner - Augusta Hotels
+
+|Owner|
+start
+:Login;
+
+|Sistem|
+if (Valid?) then (Ya)
+  :Tampilkan Dashboard;
+  :Hitung Revenue & Okupansi;
+  
+  |Owner|
+  if (Menu?) then (Laporan Keuangan)
+    :Pilih Tanggal;
+    |Sistem|
+    :Generate Laporan;
+    |Owner|
+    :Export (PDF/Excel);
+    
+  elseif (Laporan Okupansi)
+    :Pilih Tanggal;
+    |Sistem|
+    :Generate Laporan;
+    
+  elseif (Kelola Staff)
+    |Sistem|
+    :Tampilkan List Staff;
+    
+  else (Logout)
+    stop
+  endif
+  
+  |Owner|
+  stop
+  
+else (Tidak)
+  -[#red]-> Login Ulang;
+endif
+
+@enduml

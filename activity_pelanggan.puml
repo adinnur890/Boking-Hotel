@@ -1,0 +1,146 @@
+@startuml Activity Diagram Pelanggan - Augusta Hotels
+
+title Activity Diagram Pelanggan\nSistem Booking Hotel Augusta
+
+|Pelanggan|
+start
+:Akses Aplikasi;
+
+|Sistem|
+:Tampil Form Login;
+
+|Pelanggan|
+:Input Email & Password;
+
+|Sistem|
+if (Kredensial Valid?) then (Ya)
+  :Redirect ke Dashboard;
+  :Hitung Total Reservasi;
+  :Hitung Reservasi Aktif;
+  :Hitung Menunggu Pembayaran;
+  :Tampilkan 5 Reservasi Terbaru;
+  
+  |Pelanggan|
+  :Lihat Dashboard;
+  :Pilih Hotel & Input:
+  - Tanggal Check-in
+  - Tanggal Check-out
+  - Jumlah Dewasa
+  - Jumlah Anak;
+  
+  |Sistem|
+  :Validasi Input Tanggal & Tamu;
+  :Hitung Jumlah Malam;
+  :Query Kamar Tersedia;
+  :Tampilkan List Kamar;
+  
+  |Pelanggan|
+  :Pilih Kamar;
+  :Klik "Lihat Detail";
+  
+  |Sistem|
+  :Load Detail Kamar;
+  :Hitung Total Harga
+  (Harga × Malam);
+  :Tampilkan Detail Lengkap;
+  
+  |Pelanggan|
+  :Klik "Pesan Sekarang";
+  
+  |Sistem|
+  :Validasi Kamar ID;
+  :Auto-fill Data Pelanggan:
+  - Nama Lengkap
+  - Email
+  - No Telepon;
+  :Tampilkan Form Reservasi;
+  
+  |Pelanggan|
+  :Isi Form Reservasi:
+  - Nama Lengkap
+  - Email
+  - No Telepon
+  - No KTP (optional)
+  - Permintaan Khusus (optional);
+  :Centang Syarat & Ketentuan;
+  :Submit Form;
+  
+  |Sistem|
+  :Validasi Semua Input;
+  :Hitung Biaya:
+  - Subtotal (Harga × Malam)
+  - Pajak (10%)
+  - Biaya Admin (2%)
+  - Total;
+  :Cari/Buat Record Pelanggan;
+  :Generate Kode Booking;
+  :Simpan Reservasi
+  (Status: unpaid);
+  :Redirect ke Pembayaran;
+  
+  |Pelanggan|
+  :Lihat Ringkasan Reservasi;
+  :Upload Bukti Transfer;
+  :Submit Pembayaran;
+  
+  |Sistem|
+  :Validasi File Upload;
+  :Simpan Bukti Pembayaran;
+  :Update Status → pending;
+  :Tampilkan Konfirmasi;
+  
+  |Pelanggan|
+  :Lihat Konfirmasi Booking;
+  
+  if (Ingin Lihat Riwayat?) then (Ya)
+    |Pelanggan|
+    :Akses Menu Riwayat;
+    
+    |Sistem|
+    :Load Semua Reservasi;
+    :Filter by Status (optional);
+    :Tampilkan List Reservasi;
+    
+    |Pelanggan|
+    :Pilih Reservasi;
+    
+    if (Ingin Batalkan?) then (Ya)
+      |Sistem|
+      if (Status = unpaid?) then (Ya)
+        :Update Status → batal;
+        :Tampilkan Success;
+        |Pelanggan|
+        stop
+      else (Tidak)
+        :Tampilkan Error
+        "Tidak bisa dibatalkan";
+        |Pelanggan|
+        stop
+      endif
+    else (Lihat Detail)
+      |Sistem|
+      :Tampilkan Detail Lengkap;
+      
+      |Pelanggan|
+      if (Ingin Cetak Invoice?) then (Ya)
+        |Sistem|
+        :Load Data Reservasi;
+        :Hitung Ulang Biaya;
+        :Generate Invoice;
+        |Pelanggan|
+        :Download/Print Invoice;
+        stop
+      else (Tidak)
+        stop
+      endif
+    endif
+  else (Tidak)
+    stop
+  endif
+  
+else (Tidak)
+  :Tampilkan Error Login;
+  -[#red]>[Pelanggan] Coba Lagi;
+endif
+
+@enduml
